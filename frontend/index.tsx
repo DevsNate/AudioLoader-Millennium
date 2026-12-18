@@ -3,6 +3,8 @@
 import { definePlugin } from 'millennium';
 import { RiFolderMusicFill } from 'react-icons/ri';
 import { setDesktopRouteMode } from './desktop-window/routes';
+import { AppearanceSettings } from './settings/appearance-settings';
+import { loadSettings } from './settings/store';
 import { serverApi } from './shims/server';
 import { loadSoundVolumes, patchSoundVolumes } from './sound-volumes';
 import { findAudioParent } from '../src/gamepadAudioFinder';
@@ -11,6 +13,7 @@ import { dummyFuncTest } from '../src/python';
 
 SteamClient.UI.GetUIMode().then(setDesktopRouteMode).catch(() => setDesktopRouteMode(7));
 SteamClient.UI.RegisterForUIModeChanged(setDesktopRouteMode);
+void loadSettings();
 
 // Decky loads plugins after Steam's UI has started; Millennium can be earlier
 // than the module holding the audio manager.
@@ -42,7 +45,7 @@ export default definePlugin(async () => {
   return {
     title: 'Audio Loader',
     icon: <RiFolderMusicFill />,
-    content: upstream.content,
+    content: <>{upstream.content}<AppearanceSettings /></>,
     onDismount() {
       volumePatch.unpatch();
       upstream.onDismount();

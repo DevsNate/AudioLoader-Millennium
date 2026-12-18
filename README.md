@@ -17,12 +17,13 @@ Make Steam sound the way you want. Swap its UI sounds for one of hundreds of com
 - Set the volume of each UI sound separately with [Sound Volumes](#sound-volumes).
 - Packs from the Decky plugin work as they are.
 - Works in Big Picture and on the Steam desktop.
+- Choose how the Pack Manager window looks on the desktop: Big Picture's colors, Fluent, or your theme's.
 
 ## Usage
 - **Steam desktop:** open Millennium's sidebar and select **Audio Loader**. The Pack Manager opens in its own window.
 - **Big Picture:** the panel is in the Quick Access menu through the optional [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) plugin. Your selected pack plays without it.
 
-The panel has the pack picker and its volume slider. **Manage Packs** opens the Pack Manager: Browse, Uninstall, Sound Volumes and Settings, where you can log in to your DeckThemes account.
+The panel has the pack picker, its volume slider and the desktop window's **Appearance**. **Manage Packs** opens the Pack Manager: Browse, Uninstall, Sound Volumes and Settings, where you can log in to your DeckThemes account.
 
 A pack replaces Steam's own UI sounds; sounds Steam loads from the web, such as chat notifications, stay as they are.
 

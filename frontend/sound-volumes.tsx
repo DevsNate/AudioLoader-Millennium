@@ -4,7 +4,7 @@ import { afterPatch, ButtonItem, PanelSectionRow, SliderField } from 'decky-fron
 import { useState } from 'react';
 import { fromBackendJson } from './engine/files';
 
-// Every UI sound Steam ships (the /sounds/ files in steamui/sp.js).
+// Every UI sound Steam ships (the /sounds/ files in steamui's code chunks).
 const STEAM_SOUNDS = [
   'bumper_end.wav', 'camera1.wav', 'confirmation_negative.wav', 'confirmation_positive.wav',
   'deck_ui_achievement_toast.wav', 'deck_ui_bumper_end_02.wav', 'deck_ui_default_activation.wav',

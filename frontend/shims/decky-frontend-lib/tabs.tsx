@@ -1,6 +1,6 @@
 // Millennium: the SDK's Tabs waits for window.DeckyPluginLoader, which only exists
 // when Decky runs, and shows a spinner forever without it. Steam's own component
-// is found through the tab header that shares its module instead.
+// is found in the module of the tab header instead.
 import { DialogButton, Focusable, findModuleByExport } from 'millennium';
 import { createElement, useState, type FC, type ReactNode } from 'react';
 
@@ -24,6 +24,17 @@ const isTabHeader = (value: unknown) => {
 };
 
 const REACT_MEMO = Symbol.for('react.memo');
+// `function X(e){let{activeTab:t,autoFocusContents:n,...,tabs:i,...,onShowTab:o,...}=e`
+const TABS_PROPS = /^function[\s\w$]*\([\w$]+\)\{let\{activeTab:[\w$]+,autoFocusContents:[\w$]+,[^}]*\btabs:[\w$]+,[^}]*\bonShowTab:[\w$]+/;
+
+const sourceOf = (value: any): string => {
+  const fn = value?.type?.render ?? value?.type ?? value;
+  try {
+    return typeof fn === 'function' ? Function.prototype.toString.call(fn) : '';
+  } catch {
+    return '';
+  }
+};
 
 let steamTabs: FC<TabsProps> | null | undefined;
 
@@ -31,7 +42,13 @@ function findSteamTabs() {
   if (steamTabs !== undefined) return steamTabs;
   try {
     const module = findModuleByExport((value: unknown) => isTabHeader(value));
-    const found = module && Object.values(module).find((value: any) => value?.$$typeof === REACT_MEMO);
+    const exports = Object.values(module ?? {});
+    // Since Steam's December 2026 build, Millennium returns a whole code chunk as
+    // one module, so match Tabs by the props it destructures first. Older builds
+    // had it as the module's only memo export.
+    const memoExports = exports.filter((value: any) => value?.$$typeof === REACT_MEMO);
+    const found = exports.find((value) => TABS_PROPS.test(sourceOf(value)))
+      ?? (memoExports.length === 1 ? memoExports[0] : undefined);
     steamTabs = (found as FC<TabsProps> | undefined) ?? null;
   } catch (error) {
     console.error('[Audio Loader] Could not find the tabs component', error);
