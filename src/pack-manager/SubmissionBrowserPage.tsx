@@ -117,7 +117,6 @@ export function SubmissionsPage() {
             themeArr={themeArr}
             themeArrVarName="submissionThemeList"
             origSearchOpts={searchOpts}
-            paramStrFilterPrepend="AUDIO."
             fetchPath="/themes/awaiting_approval"
             setSnapIndex={setSnapIndex}
           />

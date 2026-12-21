@@ -75,6 +75,7 @@ const result = (text) => JSON.parse(text);
     name: 'PS5_Sounds', author: 'a', version: 'v2', manifest_version: 1, music: false,
     ignore: ['x.wav'], mappings: { 'a.wav': ['b.wav', 'c.wav'] }, id: 'uuid',
   });
+  backend.setFile(PACKS + '/PS5/B.wav', 'wav');
   pack(backend, 'Bare', { name: 'Bare' });
   pack(backend, 'Dup', { name: 'Bare' });
   pack(backend, 'Tune', { name: 'Tune', music: true }, { 'intro_music.mp3': 'x' });
@@ -91,6 +92,8 @@ const result = (text) => JSON.parse(text);
   assert.equal(by.PS5_Sounds.packPath, `${PACKS}/PS5`);
   assert.equal(by.PS5_Sounds.id, 'uuid');
   assert.deepEqual(by.PS5_Sounds.mappings, { 'a.wav': ['b.wav', 'c.wav'] });
+  assert.equal(by.PS5_Sounds.files['b.wav'], true);
+  assert.equal(by.PS5_Sounds.files['c.wav'], undefined);
   assert.deepEqual(by.PS5_Sounds.ignore, ['x.wav']);
   assert.equal(by.Bare.author, 'Unknown');
   assert.equal(by.Bare.version, 'v1.0');

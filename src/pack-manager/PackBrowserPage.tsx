@@ -101,7 +101,6 @@ export const PackBrowserPage: FC = () => {
             themeArr={themeArr}
             themeArrVarName="browseThemeList"
             origSearchOpts={searchOpts}
-            paramStrFilterPrepend="AUDIO."
             fetchPath="/themes"
             setSnapIndex={setSnapIndex}
           />

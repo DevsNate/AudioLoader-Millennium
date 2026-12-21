@@ -193,28 +193,49 @@ export async function genericGET(
   }
 }
 
-export function getThemes(
+// Millennium: page one and Load More must use the same filters and login.
+const pending = new Map<string, symbol>();
+const pages = new WeakMap<ThemeQueryResponse, { query: string; page: number }>();
+
+export async function getThemes(
   searchOpts: ThemeQueryRequest,
   apiPath: string,
   globalStateVarName: string,
   setSnapIndex: (i: number) => void,
-  requiresAuth: boolean = false
+  requiresAuth: boolean = false,
+  previous?: ThemeQueryResponse
 ) {
-  const setGlobalState = globalState!.setGlobalState.bind(globalState);
-  const queryStr = generateParamStr(
-    searchOpts.filters !== "All" ? searchOpts : { ...searchOpts, filters: "" },
-    "AUDIO."
-  );
-  genericGET(`${apiPath}${queryStr}`, requiresAuth).then(
-    (data: ThemeQueryResponse) => {
-      if (data.total > 0) {
-        setGlobalState(globalStateVarName, data);
-      } else {
-        setGlobalState(globalStateVarName, { total: 0, items: [] });
-      }
-      setSnapIndex(-1);
+  const state = globalState!;
+  if (previous && (pending.has(globalStateVarName) || state.getGlobalState(globalStateVarName) !== previous)) return;
+  const request = Symbol();
+  pending.set(globalStateVarName, request);
+  const prependString = "AUDIO.";
+
+  const query = JSON.stringify([apiPath, searchOpts]);
+  const last = previous && pages.get(previous);
+  if (previous && last?.query !== query) {
+    pending.delete(globalStateVarName);
+    return;
+  }
+  const page = last ? last.page + 1 : 1;
+  const queryStr = generateParamStr({
+    ...searchOpts, page, filters: searchOpts.filters === "All" ? "" : searchOpts.filters,
+  }, prependString);
+  try {
+    const data = await genericGET(apiPath + queryStr, requiresAuth);
+    if (pending.get(globalStateVarName) !== request || state !== globalState) return;
+    if (!Array.isArray(data?.items) || !Number.isFinite(data.total)) {
+      toast("Could not load results", "Please try again.");
+      return;
     }
-  );
+    const items = previous ? [...previous.items, ...data.items] : data.items;
+    const result = { total: data.items.length ? data.total : items.length, items };
+    pages.set(result, { query, page });
+    state.setGlobalState(globalStateVarName, result);
+    setSnapIndex(previous ? previous.items.length - 1 : -1);
+  } finally {
+    if (pending.get(globalStateVarName) === request) pending.delete(globalStateVarName);
+  }
 }
 
 export function toggleStar(

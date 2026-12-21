@@ -187,7 +187,23 @@ local function read_pack(folder, data)
     local pack_path = fs.join(PACKS_PATH, folder)
     local mappings = table_or_empty(data.mappings)
     local music = data.music == true
+    -- Older packs omit newer Steam cues. Index once, never touch disk during playback.
+    local files = {}
+    if not music then
+        for _, entry in ipairs(fs.list(pack_path) or {}) do
+            if not entry.is_directory then files[string.lower(entry.name)] = true end
+        end
+        for _, choices in pairs(mappings) do
+            for _, choice in ipairs(table_or_empty(choices)) do
+                local path = safe_relative(choice)
+                if path and string.find(path, "/", 1, true) and fs.is_file(fs.join(pack_path, path)) then
+                    files[string.lower(path)] = true
+                end
+            end
+        end
+    end
     return {
+        files = files,
         name = data.name,
         description = string_or(data.description, ""),
         version = string_or(data.version, "v1.0"),

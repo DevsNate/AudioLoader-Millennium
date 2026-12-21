@@ -1,4 +1,5 @@
 export interface Pack {
+  files: Record<string, boolean>; // Millennium: files present at the last scan
   name: string;
   description: string;
   ignore: DeckSound[];

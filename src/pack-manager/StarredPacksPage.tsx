@@ -117,7 +117,6 @@ export function StarredPacksPage() {
             themeArr={themeArr}
             themeArrVarName="starredThemeList"
             origSearchOpts={searchOpts}
-            paramStrFilterPrepend="AUDIO."
             fetchPath="/users/me/stars"
             setSnapIndex={setSnapIndex}
           />

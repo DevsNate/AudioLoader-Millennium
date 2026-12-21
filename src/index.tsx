@@ -1,3 +1,4 @@
+import { packSound } from "./soundPath";
 import {
   afterPatch,
   beforePatch,
@@ -347,7 +348,7 @@ export default definePlugin((serverApi: ServerAPI) => {
       } catch (e) {
         console.log("Audio Loader could not set gain node for sound effect volume", e);
       }
-      return null;
+      return ret;
     }
   );
   const setGlobalState = state.setGlobalState.bind(state);
@@ -363,42 +364,7 @@ export default definePlugin((serverApi: ServerAPI) => {
       // Since this isn't in a react component, this uses the getter function of the globalState instead of just the react variables
       // It does the same thing
       const { soundPacks, activeSound } = state.getPublicState();
-      let newSoundURL: string = "";
-      // Millennium: chat sounds come from Steam's CDN, and rewriting those URLs
-      // breaks them. Packs replace the files in /sounds/.
-      if (!args[0].startsWith("/sounds/")) return;
-      switch (activeSound) {
-        case "Default":
-          newSoundURL = args[0];
-          break;
-        default:
-          const soundName = args[0].slice(8);
-          const currentPack = soundPacks.find((e) => e.name === activeSound);
-          // Ignore check
-          if (currentPack?.ignore.includes(soundName)) {
-            newSoundURL = args[0];
-            break;
-          }
-          // Mapping check
-          if (Object.keys(currentPack?.mappings || {}).includes(soundName)) {
-            const mappings = currentPack?.mappings?.[soundName as keyof typeof currentPack.mappings] as string[] | undefined;
-            if (Array.isArray(mappings) && mappings.every(item => typeof item === 'string')) {
-              const randIndex = Math.trunc(Math.random() * mappings.length);
-              const mappedFileName = mappings[randIndex];
-              newSoundURL = `/sounds_custom/${currentPack?.truncatedPackPath || "/error"
-                }/${mappedFileName}`;
-              break;
-            }
-          }
-          // Default path-replacing behavior
-          newSoundURL = args[0].replace(
-            "sounds/",
-            `sounds_custom/${currentPack?.truncatedPackPath || "/error"}/`
-          );
-          break;
-      }
-      args[0] = newSoundURL;
-      return [newSoundURL];
+      args[0] = packSound(args[0], activeSound, soundPacks);
     }
   );
   setGlobalState("soundPatchInstance", patchInstance);

@@ -1,6 +1,7 @@
 // Volume of single sounds, an addition of this port: a page in the pack manager
 // and a gain node per sound, on top of upstream's overall sound effect volume.
 import { afterPatch, ButtonItem, PanelSectionRow, SliderField } from 'decky-frontend-lib';
+import { soundName } from '../src/soundPath';
 import { useState } from 'react';
 import { fromBackendJson } from './engine/files';
 
@@ -25,8 +26,6 @@ export async function loadSoundVolumes() {
   const stored = fromBackendJson<Record<string, number>>(await backend.get_sound_volumes());
   volumes = stored && !Array.isArray(stored) ? stored : {};
 }
-
-const soundName = (url: unknown) => (typeof url === 'string' && url.startsWith('/sounds/') ? url.slice(8) : null);
 
 // Install after upstream's patch of PlayAudioURL, so args[0] here is still
 // Steam's own URL. Steam calls PlayBuffer once the sound has loaded, which is
