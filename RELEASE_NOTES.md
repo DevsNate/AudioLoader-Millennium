@@ -16,5 +16,7 @@ To update, replace the old `audioloader.star` and restart Steam. Your packs, sou
 
 ## Requirements
 
-- A Starlight-capable Millennium (verified with v3.6.2).
+- A Starlight-capable Millennium.
 - In Big Picture, the optional [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) plugin shows the panel in Quick Access.
+
+Tested on Windows with Steam build 1797451042 and a local build of Millennium 3.8.0.

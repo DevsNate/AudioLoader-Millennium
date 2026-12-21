@@ -28,6 +28,8 @@ The panel has the pack picker, its volume slider and the desktop window's **Appe
 A pack replaces Steam's own UI sounds; sounds Steam loads from the web, such as chat notifications, stay as they are.
 
 ## Packs from your Steam Deck
+Steam plays more navigation sounds in Big Picture than on the desktop. Audio Loader replaces the sounds Steam plays. If a pack leaves out a sound or marks it to be ignored, Steam plays its original cue.
+
 Packs live in `%USERPROFILE%\homebrew\sounds`, the same folder and the same format as the Decky plugin. Packs from a Steam Deck can be copied over as they are. To make your own pack, see the [DeckThemes documentation](https://docs.deckthemes.com/#/AudioLoader/README).
 
 ## Sound Volumes
@@ -42,7 +44,7 @@ Menu music is a legacy feature that DeckThemes stopped supporting in 2024. It's 
 ## Installation
 1. Install [Millennium](https://steambrew.app)
 2. Download the latest release from [Releases](https://github.com/DevsNate/AudioLoader-Millennium/releases)
-3. Copy `audioloader.star` into `Steam/millennium/plugins` (requires a Starlight-capable Millennium, verified with v3.6.2)
+3. Copy `audioloader.star` into `Steam/millennium/plugins` (requires a Starlight-capable Millennium)
 4. Restart Steam and enable Audio Loader in Millennium's plugin settings
 
 ## Files the plugin writes
