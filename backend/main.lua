@@ -37,7 +37,7 @@ local millennium = require("millennium")
 local utils = require("utils")
 
 local AUDIO_LOADER_VERSION = 3
-local USER_AGENT = "SDH-AudioLoader/3 (audioloader-millennium/1.1.1)"
+local USER_AGENT = "SDH-AudioLoader/3 (audioloader-millennium/1.2)"
 local STORE_ORIGIN = "https://api.deckthemes.com"
 local STORE_METHODS = { GET = true, POST = true, DELETE = true }
 -- Millennium cancels a backend call after 30 seconds.
