@@ -101,6 +101,10 @@ const result = (text) => JSON.parse(text);
   assert.equal(by.Mapped.hasIntro, true, 'a mapped intro');
 
   assert.equal(result(backend.call('delete_pack', 'Nope')).success, false);
+  backend.run("saved_remove = require('fs').remove_all; require('fs').remove_all = function() return 0, 'denied' end");
+  assert.equal(result(backend.call('delete_pack', 'Tune')).success, false);
+  assert.ok(packs(backend).some((item) => item.name === 'Tune'));
+  backend.run("require('fs').remove_all = saved_remove");
   assert.equal(result(backend.call('delete_pack', 'Tune')).success, true);
   assert.equal(backend.getFile(`${PACKS}/Tune/pack.json`), '');
   assert.ok(!packs(backend).some((item) => item.name === 'Tune'));

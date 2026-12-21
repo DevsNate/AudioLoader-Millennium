@@ -37,7 +37,7 @@ local millennium = require("millennium")
 local utils = require("utils")
 
 local AUDIO_LOADER_VERSION = 3
-local USER_AGENT = "SDH-AudioLoader/3 (audioloader-millennium/1.0)"
+local USER_AGENT = "SDH-AudioLoader/3 (audioloader-millennium/1.1.1)"
 local STORE_ORIGIN = "https://api.deckthemes.com"
 local STORE_METHODS = { GET = true, POST = true, DELETE = true }
 -- Millennium cancels a backend call after 30 seconds.
@@ -244,9 +244,9 @@ end
 function delete_pack(name)
     for index, pack in ipairs(sound_packs) do
         if pack.name == name then
-            local ok, err = pcall(fs.remove_all, fs.join(PACKS_PATH, pack.truncatedPackPath))
-            if not ok then
-                return { success = false, message = tostring(err) }
+            local ok, count, err = pcall(fs.remove_all, fs.join(PACKS_PATH, pack.truncatedPackPath))
+            if not ok or not count or err then
+                return { success = false, message = tostring(err or count or "Could not delete pack") }
             end
             table.remove(sound_packs, index)
             return { success = true, message = "Success" }

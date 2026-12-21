@@ -32,7 +32,15 @@ async function dispatch(method: string, args: Record<string, any>): Promise<unkn
     case 'get_sound_packs': return asPacks(await backend.get_sound_packs());
     case 'parse_packs': return backend.parse_packs();
     case 'download_theme_from_url': return installPack(args.id);
-    case 'delete_pack': return backend.delete_pack(args.name);
+    case 'delete_pack': {
+      // Upstream ignores the nested pack result. Report failures here and
+      // complete the call so the page can refresh and release its busy state.
+      const result = await backend.delete_pack(args.name).catch(() => ({ success: false }));
+      if (!result.success) {
+        serverApi.toaster.toast({ title: 'Audio Loader', body: 'Could not remove ' + args.name + '. Check file permissions and try again.' });
+      }
+      return result;
+    }
     case 'get_config': return fromBackendJson(await backend.get_config());
     case 'set_config': return expectBoolean(backend.set_config(JSON.stringify(args.configObj)), 'The config could not be saved.');
     case 'store_read': return backend.store_read(args.key);
