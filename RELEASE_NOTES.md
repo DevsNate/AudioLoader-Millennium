@@ -1,22 +1,17 @@
-## Audio Loader 1.1.1
+## What's changed
 
-- Store searches preserve special characters, filters and sign-in across pages. Late replies no longer replace newer results.
-- Sound packs and per-sound volume now work with full Steam UI sound URLs. Missing packs and missing sound files fall back to Steam audio.
-- Failed pack deletions now report an error and keep the pack in the list.
-- Audio Loader checks that the backend is available before patching Steam's sound manager.
-- Unloading the plugin removes its Pack Manager routes and stops listening for interface mode changes.
+- Fixed an issue that caused Steam to play its default sounds even when you selected a sound pack. Individual sound volume controls work again too.
+- If a pack or sound file is missing, Steam now plays the original sound instead of going silent.
+- Pack searches now handle special characters correctly. **Load More** keeps your filters and sign-in, and older searches can no longer overwrite newer results.
+- If a pack can't be deleted, it stays in the list and you see an error.
+- Audio Loader now waits for its backend before changing playback and cleans up the Pack Manager when you disable the plugin.
 
-## Install
+## Install or update
 
-1. Download `audioloader.star` below.
-2. Put it in `Steam\millennium\plugins\`.
-3. Restart Steam and enable Audio Loader in Millennium's plugin settings.
+1. Install [Millennium](https://steambrew.app/) with Starlight support if you haven't already.
+2. Download `audioloader.star` from **Assets** and copy it to `Steam/millennium/plugins/`, replacing the previous file if prompted.
+3. Restart Steam and make sure **Audio Loader** is enabled in Millennium's plugin settings.
 
-To update, replace the old `audioloader.star` and restart Steam. Your packs, sound volumes and settings are kept.
+Open **Audio Loader** in Millennium's desktop sidebar to select a sound pack.
 
-## Requirements
-
-- A Starlight-capable Millennium.
-- In Big Picture, the optional [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) plugin shows the panel in Quick Access.
-
-Tested on Windows with Steam build 1797451042 and a local build of Millennium 3.8.0.
+In Big Picture, use [Plugins Hub](https://github.com/DevsNate/PluginsHub-Millennium) to open the panel from Quick Access.
